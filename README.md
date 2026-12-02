@@ -9,6 +9,12 @@ Nothing in this repository is ever run by the test: every case is text, handed t
 In Claude Code, type:
 
 ```
+/plugin install seatbelt --marketplace RAKSTU/claude-code-hook-redteam
+```
+
+That one line needs Claude Code 2.1.275 or later. On an older release it is two:
+
+```
 /plugin marketplace add RAKSTU/claude-code-hook-redteam
 /plugin install seatbelt@agency-kit-studio
 ```
