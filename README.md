@@ -48,7 +48,8 @@ Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run w
 | `hooks/protect-files.mjs` | A 29-line hook that keeps the agent out of files you name. [Guide](https://agencykitstudio.netlify.app/guide-protect-files-claude-code-hook.html) |
 | `hooks/ask-before-push.mjs` | A 27-line hook that makes Claude Code ask before a push. [Guide](https://agencykitstudio.netlify.app/guide-ask-before-git-push-claude-code-hook.html) |
 | `screen-personas.mjs` | A 30-line script that lists the lines worth reading in a downloaded agent persona. [Guide](https://agencykitstudio.netlify.app/guide-screen-agent-personas-before-use.html) |
-| `.claude-plugin/`, `hooks/hooks.json` | What makes the three hooks a plugin: the manifest, the marketplace entry and the list of hooks. |
+| `seatbelt/` | The three hooks as a Claude Code plugin: its manifest, the list of hooks and the same three scripts. Nothing else is installed. |
+| `.claude-plugin/marketplace.json` | What lets Claude Code add this repository as a marketplace. |
 
 ## How to read a case
 
