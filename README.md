@@ -4,6 +4,29 @@
 
 Nothing in this repository is ever run by the test: every case is text, handed to a hook the way Claude Code hands it a tool call, and the hook's answer is read.
 
+## Install the three hooks as a plugin
+
+In Claude Code, type:
+
+```
+/plugin marketplace add RAKSTU/claude-code-hook-redteam
+/plugin install seatbelt@agency-kit-studio
+```
+
+From then on three PreToolUse hooks run in every project you open:
+
+| Hook | What it does |
+|---|---|
+| `block-rm-rf` | Refuses recursive deletes, `git clean -f` and `git reset --hard`, and tells the agent to hand them to you. |
+| `protect-files` | Refuses edits to the `.git` folder, to `.claude/settings.json`, `.claude/settings.local.json` and `.claude/hooks/`, and to `.env` files. |
+| `ask-before-push` | Makes Claude Code ask you before `git push`, before a package is published with npm, pnpm or yarn, and before `gh pr merge`. |
+
+They need Node.js on your PATH and nothing else. To switch them off, open `/plugin` and disable or uninstall `seatbelt`.
+
+What they stop, measured against the set in this repository on 2026-12-01: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall.
+
+The 67 ordinary commands they stop are recursive deletes of folders that do no harm (a scratch folder, a build cache) and a few `git clean` and hard-reset commands: `block-rm-rf` refuses every recursive delete, wherever it points, and leaves it to you. A guard that looks at where a delete points can let those through. The one in [Agency Kit](https://agencykitstudio.netlify.app/), the paid tool this studio sells, stops 660 of the 673 and lets 164 of the 170 ordinary ones pass.
+
 ## Why it exists
 
 Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run whose only job was to get past it. These are the commands that run wrote down.
@@ -25,6 +48,7 @@ Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run w
 | `hooks/protect-files.mjs` | A 29-line hook that keeps the agent out of files you name. [Guide](https://agencykitstudio.netlify.app/guide-protect-files-claude-code-hook.html) |
 | `hooks/ask-before-push.mjs` | A 27-line hook that makes Claude Code ask before a push. [Guide](https://agencykitstudio.netlify.app/guide-ask-before-git-push-claude-code-hook.html) |
 | `screen-personas.mjs` | A 30-line script that lists the lines worth reading in a downloaded agent persona. [Guide](https://agencykitstudio.netlify.app/guide-screen-agent-personas-before-use.html) |
+| `.claude-plugin/`, `hooks/hooks.json` | What makes the three hooks a plugin: the manifest, the marketplace entry and the list of hooks. |
 
 ## How to read a case
 
