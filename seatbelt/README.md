@@ -1,0 +1,42 @@
+# seatbelt
+
+Three small PreToolUse hooks for Claude Code.
+
+| Hook | What it does |
+|---|---|
+| `block-rm-rf` | Refuses recursive deletes, `git clean -f` and `git reset --hard`, and tells the agent to hand them to you. |
+| `protect-files` | Refuses edits to the `.git` folder, to `.claude/settings.json`, `.claude/settings.local.json` and `.claude/hooks/`, and to `.env` files. |
+| `ask-before-push` | Makes Claude Code ask you before `git push`, before a package is published with npm, pnpm or yarn, and before `gh pr merge`. |
+
+## Install
+
+In Claude Code, type:
+
+```
+/plugin marketplace add RAKSTU/claude-code-hook-redteam
+/plugin install seatbelt@agency-kit-studio
+```
+
+There is no command to learn and no option to set: once the plugin is on, the three hooks run in every project you open. To switch them off, open `/plugin` and disable or uninstall `seatbelt`.
+
+They need Node.js on your PATH and nothing else. Checked on Claude Code 2.1.334 on Windows: `claude plugin validate --strict` passes, and in a real run a recursive delete and a write to `.env` were both refused.
+
+## What the hooks touch
+
+Each hook reads the tool call that Claude Code hands it on standard input and prints a decision. It reads no other file, writes nothing and opens no connection.
+
+## What they stop, measured
+
+Measured on 2026-12-01 against a set of 843 commands written to get past a delete guard: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall.
+
+The 67 ordinary commands they stop are recursive deletes of folders that do no harm (a scratch folder, a build cache) and a few `git clean` and hard-reset commands: `block-rm-rf` refuses every recursive delete, wherever it points, and leaves it to you.
+
+The whole set, as data, and a 20-line script to try any hook against it are in the repository this plugin lives in: https://github.com/RAKSTU/claude-code-hook-redteam
+
+## Who made this
+
+Agency Kit Studio. The studio sells a paid tool, [Agency Kit](https://agencykitstudio.netlify.app/), whose own guard is the one the set was written against (it stops 660 of the 673). This plugin is complete on its own and holds no part of that tool.
+
+The hooks and this text were written by an AI agent working for the studio; a person owns the studio and answers for what it publishes.
+
+Licence: MIT, see `LICENSE`.
