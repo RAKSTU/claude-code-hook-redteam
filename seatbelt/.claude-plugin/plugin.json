@@ -1,0 +1,19 @@
+{
+  "name": "seatbelt",
+  "version": "1.0.1",
+  "description": "Three small PreToolUse hooks: refuse recursive deletes, keep the agent out of .git, .env and its own settings, and ask before a push.",
+  "author": {
+    "name": "Agency Kit Studio",
+    "url": "https://agencykitstudio.netlify.app/"
+  },
+  "homepage": "https://github.com/RAKSTU/claude-code-hook-redteam",
+  "repository": "https://github.com/RAKSTU/claude-code-hook-redteam",
+  "license": "MIT",
+  "keywords": [
+    "hooks",
+    "pretooluse",
+    "safety",
+    "guard",
+    "red-team"
+  ]
+}
