@@ -11,7 +11,8 @@
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/block-rm-rf.mjs"
             ],
-            "timeout": 10
+            "timeout": 10,
+            "onFailure": "block"
           },
           {
             "type": "command",
@@ -19,7 +20,8 @@
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/ask-before-push.mjs"
             ],
-            "timeout": 10
+            "timeout": 10,
+            "onFailure": "block"
           }
         ]
       },
@@ -32,7 +34,8 @@
             "args": [
               "${CLAUDE_PLUGIN_ROOT}/hooks/protect-files.mjs"
             ],
-            "timeout": 10
+            "timeout": 10,
+            "onFailure": "block"
           }
         ]
       }
