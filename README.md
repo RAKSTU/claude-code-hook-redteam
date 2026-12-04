@@ -19,6 +19,8 @@ That one line needs Claude Code 2.1.275 or later. On an older release it is two:
 /plugin install seatbelt@agency-kit-studio
 ```
 
+Each hook is set with `"onFailure": "block"`. If Node.js is missing, a hook file is gone, or a hook crashes or runs past its 10 seconds, Claude Code then stops the call instead of letting it through. That setting needs Claude Code 2.1.295 or later. Without it, a guard that cannot run lets every command pass: we ran both cases for real on Claude Code 2.1.336 on Windows.
+
 From then on three PreToolUse hooks run in every project you open:
 
 | Hook | What it does |
