@@ -1,6 +1,6 @@
 {
   "name": "seatbelt",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Three small PreToolUse hooks: refuse recursive deletes, keep the agent out of .git, .env and its own settings, and ask before a push.",
   "author": {
     "name": "Agency Kit Studio",
