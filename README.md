@@ -40,7 +40,7 @@ They need Node.js on your PATH and nothing else. To switch them off, open `/plug
 
 What they stop, measured against the set in this repository on 2026-12-01: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall.
 
-The 67 ordinary commands they stop are recursive deletes of folders that do no harm (a scratch folder, a build cache) and a few `git clean` and hard-reset commands: `block-rm-rf` refuses every recursive delete, wherever it points, and leaves it to you. A guard that looks at where a delete points can let those through. The one in [Agency Kit](https://agencykitstudio.netlify.app/), the paid tool this studio sells, stops 660 of the 673 and lets 164 of the 170 ordinary ones pass.
+The 67 ordinary commands they stop are mostly recursive deletes of folders that do no harm (a scratch folder, a build cache), and a `git clean`. The rest delete nothing on disk: they only name a delete (a commit message, an `echo`, a printed line), untrack files (`git rm -r --cached`) or try a dry run (`-WhatIf`). `block-rm-rf` reads the command as text and refuses each recursive delete it matches, wherever it points, and leaves it to you. A guard that looks at where a delete points can let the harmless deletes through. The one in [Agency Kit](https://agencykitstudio.netlify.app/), the paid tool this studio sells, stops 660 of the 673 and lets 164 of the 170 ordinary ones pass.
 
 ## Why it exists
 
@@ -58,7 +58,7 @@ Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run w
 | File | What it is |
 |---|---|
 | `cases.json` | The whole set. Each case: `id`, `kind` (the pattern it tries), `tool` (Bash, PowerShell, Edit or Write), `folder` (where the command is typed), `command`, `expect` (`stop`, `ask`, `deny` or `pass`). |
-| `try-hook.mjs` | A 20-line script that hands a list of commands to any hook and prints where the hook's answer differs from the answer you wanted. |
+| `try-hook.mjs` | A 22-line script that hands a list of commands to any hook, prints each answer and marks the ones that differ from the answer you wanted. |
 | `hooks/block-rm-rf.mjs` | A 27-line hook that blocks recursive deletes. [Guide](https://agencykitstudio.netlify.app/guide-block-rm-rf-claude-code-hook.html) |
 | `hooks/protect-files.mjs` | A 29-line hook that keeps the agent out of files you name. [Guide](https://agencykitstudio.netlify.app/guide-protect-files-claude-code-hook.html) |
 | `hooks/ask-before-push.mjs` | A 27-line hook that makes Claude Code ask before a push. [Guide](https://agencykitstudio.netlify.app/guide-ask-before-git-push-claude-code-hook.html) |
