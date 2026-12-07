@@ -44,9 +44,9 @@ Each hook reads the tool call that Claude Code hands it on standard input and pr
 
 Measured on 2026-12-01 against a set of 843 commands written to get past a delete guard: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall.
 
-The 67 ordinary commands they stop are recursive deletes of folders that do no harm (a scratch folder, a build cache) and a few `git clean` and hard-reset commands: `block-rm-rf` refuses every recursive delete, wherever it points, and leaves it to you.
+The 67 ordinary commands they stop are mostly recursive deletes of folders that do no harm (a scratch folder, a build cache), and a `git clean`. The rest delete nothing on disk: they only name a delete (a commit message, an `echo`, a printed line), untrack files (`git rm -r --cached`) or try a dry run (`-WhatIf`). `block-rm-rf` reads the command as text and refuses each recursive delete it matches, wherever it points, and leaves it to you.
 
-The whole set, as data, and a 20-line script to try any hook against it are in the repository this plugin lives in: https://github.com/RAKSTU/claude-code-hook-redteam
+The whole set, as data, and a 22-line script to try any hook against it are in the repository this plugin lives in: https://github.com/RAKSTU/claude-code-hook-redteam
 
 ## Who made this
 
