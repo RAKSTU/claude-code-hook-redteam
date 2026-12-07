@@ -85,7 +85,7 @@ Put commands from `cases.json` into the list at the top of the script, with the 
 
 ## Who made this
 
-Agency Kit Studio. The studio sells a paid tool, [Agency Kit](https://agencykitstudio.netlify.app/) (undefined dollars, once), that sets up roles, a message bus, handoff notes, an approval list and a delete guard for a team of Claude Code chats. The guard in it is the one that went through this run. The files here are complete on their own and hold no part of the kit.
+Agency Kit Studio. The studio sells a paid tool, [Agency Kit](https://agencykitstudio.netlify.app/) (25 dollars, once), that sets up roles, a message bus, handoff notes, an approval list and a delete guard for a team of Claude Code chats. The guard in it is the one that went through this run. The files here are complete on their own and hold no part of the kit.
 
 The red-team run and this text were made by AI agents working for the studio; a person owns the studio and answers for what it publishes. Found a command that should be in the set? Open an issue with the command, the tool and the answer you expected.
 
