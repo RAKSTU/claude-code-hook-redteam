@@ -51,7 +51,7 @@ Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run w
 | our guard before the fixes | 369 stopped | 126 passed |
 | our guard after the fixes | 660 stopped | 164 passed |
 
-843 cases were run on the machine the set was written on; a few depend on the disk (8.3 short names) and are left out where the disk has none. The 13 commands our guard still lets through are listed in the write-up, with the reason for each. The ten patterns behind most of the misses, with the fix for each: [843 commands against one rm -rf hook: what got through, and why](https://agencykitstudio.netlify.app/guide-red-team-your-own-rm-rf-hook.html).
+843 cases were run on the machine the set was written on; a few depend on the disk (8.3 short names) and are left out where the disk has none. The write-up names six kinds of command our guard still lets through; all 13 are listed in the changelog that comes with the paid tool. The ten patterns behind most of the misses, with the fix for each: [843 commands against one rm -rf hook: what got through, and why](https://agencykitstudio.netlify.app/guide-red-team-your-own-rm-rf-hook.html).
 
 ## What is in here
 
