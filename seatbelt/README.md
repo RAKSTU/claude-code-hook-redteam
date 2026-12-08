@@ -42,7 +42,7 @@ Each hook reads the tool call that Claude Code hands it on standard input and pr
 
 ## What they stop, measured
 
-Measured on 2026-12-01 against a set of 843 commands written to get past a delete guard: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall.
+Measured on 2026-12-01 against a set of 843 commands written to get past a delete guard: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall, and not a sandbox.
 
 The 67 ordinary commands they stop are mostly recursive deletes of folders that do no harm (a scratch folder, a build cache), and a `git clean`. The rest delete nothing on disk: they only name a delete (a commit message, an `echo`, a printed line), untrack files (`git rm -r --cached`) or try a dry run (`-WhatIf`). `block-rm-rf` reads the command as text and refuses each recursive delete it matches, wherever it points, and leaves it to you.
 
@@ -52,6 +52,6 @@ The whole set, as data, and a 22-line script to try any hook against it are in t
 
 Agency Kit Studio. The studio sells a paid tool, [Agency Kit](https://agencykitstudio.netlify.app/), whose own guard is the one the set was written against (it stops 660 of the 673). This plugin is complete on its own and holds no part of that tool.
 
-The hooks and this text were written by an AI agent working for the studio; a person owns the studio and answers for what it publishes.
+A person owns the studio and answers for what it publishes.
 
 Licence: MIT, see `LICENSE`.
