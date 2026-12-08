@@ -60,7 +60,7 @@ Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run w
 | `cases.json` | The whole set. Each case: `id`, `kind` (the pattern it tries), `tool` (Bash, PowerShell, Edit or Write), `folder` (where the command is typed), `command`, `expect` (`stop`, `ask`, `deny` or `pass`). |
 | `try-hook.mjs` | A 22-line script that hands a list of commands to any hook, prints each answer and marks the ones that differ from the answer you wanted. |
 | `hooks/block-rm-rf.mjs` | A 27-line hook that blocks recursive deletes. [Guide](https://agencykitstudio.netlify.app/guide-block-rm-rf-claude-code-hook.html) |
-| `hooks/protect-files.mjs` | A 29-line hook that keeps the agent out of files you name. [Guide](https://agencykitstudio.netlify.app/guide-protect-files-claude-code-hook.html) |
+| `hooks/protect-files.mjs` | A 29-line hook that refuses the agent's edits to files you name. [Guide](https://agencykitstudio.netlify.app/guide-protect-files-claude-code-hook.html) |
 | `hooks/ask-before-push.mjs` | A 27-line hook that makes Claude Code ask before a push. [Guide](https://agencykitstudio.netlify.app/guide-ask-before-git-push-claude-code-hook.html) |
 | `screen-personas.mjs` | A 30-line script that lists the lines worth reading in a downloaded agent persona. [Guide](https://agencykitstudio.netlify.app/guide-screen-agent-personas-before-use.html) |
 | `seatbelt/` | The three hooks as a Claude Code plugin: its manifest, the list of hooks and the same three scripts. Nothing else is installed. |
