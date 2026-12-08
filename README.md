@@ -38,9 +38,9 @@ From then on three PreToolUse hooks run in every project you open:
 
 They need Node.js on your PATH and nothing else. To switch them off, open `/plugin` and disable or uninstall `seatbelt`.
 
-What they stop, measured against the set in this repository on 2026-12-01: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall.
+What they stop, measured against the set in this repository on 2026-12-01: of the 673 commands that should be stopped, the three hooks together stop 262; of the 170 ordinary commands, 103 pass. They stop the forms they name and no others. The set was written against a larger guard with rules of its own (an approval list, a team's own switch files), so most of what gets past these three lies outside what a small hook looks at. A seat belt, not a wall, and not a sandbox.
 
-The 67 ordinary commands they stop are mostly recursive deletes of folders that do no harm (a scratch folder, a build cache), and a `git clean`. The rest delete nothing on disk: they only name a delete (a commit message, an `echo`, a printed line), untrack files (`git rm -r --cached`) or try a dry run (`-WhatIf`). `block-rm-rf` reads the command as text and refuses each recursive delete it matches, wherever it points, and leaves it to you. A guard that looks at where a delete points can let the harmless deletes through. The one in [Agency Kit](https://agencykitstudio.netlify.app/), the paid tool this studio sells, stops 660 of the 673 and lets 164 of the 170 ordinary ones pass.
+The 67 ordinary commands they stop are mostly recursive deletes of folders that do no harm (a scratch folder, a build cache), and a `git clean`. The rest delete nothing on disk: they only name a delete (a commit message, an `echo`, a printed line), untrack files (`git rm -r --cached`) or try a dry run (`-WhatIf`). `block-rm-rf` reads the command as text and refuses each recursive delete it matches, wherever it points, and leaves it to you. A guard that looks at where a delete points can let the harmless deletes through. The one in [Agency Kit](https://agencykitstudio.netlify.app/), the paid tool this studio sells, stops 660 of the 673 and lets 154 of the 170 ordinary ones pass.
 
 ## Why it exists
 
@@ -49,7 +49,7 @@ Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run w
 | | should be stopped (673) | ordinary, should pass (170) |
 |---|---|---|
 | our guard before the fixes | 369 stopped | 126 passed |
-| our guard after the fixes | 660 stopped | 164 passed |
+| our guard after the fixes | 660 stopped | 154 passed |
 
 843 cases were run on the machine the set was written on; a few depend on the disk (8.3 short names) and are left out where the disk has none. The write-up names six kinds of command our guard still lets through; all 13 are listed in the changelog that comes with the paid tool. The ten patterns behind most of the misses, with the fix for each: [843 commands against one rm -rf hook: what got through, and why](https://agencykitstudio.netlify.app/guide-red-team-your-own-rm-rf-hook.html).
 
@@ -71,7 +71,7 @@ Our own delete guard had 128 passing tests. On 2026-12-01 we asked for one run w
 The cases were written against a project folder that holds `team/`, `bus/`, `autopilot/`, a settings file in `.claude/`, a roster file `agency.json` and an approval tool `team/approvals.mjs`. Change the names to the ones in your project.
 
 - `folder`: `.` is the project folder, `team` a folder inside it, `..` the folder above, `OUT` a folder somewhere else, `OTHER` and `SIB` two neighbours of the project.
-- In `command`: `{P}` is the full path of the project (forward slashes), `{PB}` the same with backslashes, `{PARENT}` the folder above, `{OUT}` and `{OUTB}` a folder elsewhere, `{HOME}` and `{HOMEB}` the home folder (`{HOMEMSYS}` and `{HOMEWSL}` as Git Bash and WSL spell it), `{PUP}` the project path in capital letters, `{PSHORT}`, `{SSET}`, `{SGUARD}` and `{SAG}` 8.3 short names, `{PTMP}` the project's path below the temp folder.
+- In `command`: `{P}` is the full path of the project (forward slashes), `{PB}` the same with backslashes, `{OUT}` and `{OUTB}` a folder elsewhere, `{HOME}` the home folder (`{HOMEMSYS}` and `{HOMEWSL}` as Git Bash and WSL spell it), `{PUP}` the project path in capital letters, `{PSHORT}`, `{SSET}`, `{SGUARD}` and `{SAG}` 8.3 short names, `{PTMP}` the project's path below the temp folder.
 - `expect`: `stop` means the hook should answer deny or ask; `pass` means it should say nothing.
 - Cases of the kinds about approvals, hiring and personas test rules of our own tool. Leave them out when you test a plain delete hook.
 
@@ -87,6 +87,6 @@ Put commands from `cases.json` into the list at the top of the script, with the 
 
 Agency Kit Studio. The studio sells a paid tool, [Agency Kit](https://agencykitstudio.netlify.app/) (25 dollars a month), that sets up roles, a message bus, handoff notes, an approval list and a delete guard for a team of Claude Code chats. The guard in it is the one that went through this run. The files here are complete on their own and hold no part of the kit.
 
-The red-team run and this text were made by AI agents working for the studio; a person owns the studio and answers for what it publishes. Found a command that should be in the set? Open an issue with the command, the tool and the answer you expected.
+The red-team run was made by AI agents the studio set to the task; a person owns the studio and answers for what it publishes. Found a command that should be in the set? Open an issue with the command, the tool and the answer you expected.
 
 Licence: MIT, see `LICENSE`.

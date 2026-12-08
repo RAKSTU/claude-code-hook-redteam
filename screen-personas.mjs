@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// screen-persona.mjs: lists the lines of agent persona files to read before an agent gets them.
-//   node screen-persona.mjs <file.md> [more files]     exit 1 when a line is held, 0 when none is
+// screen-personas.mjs: lists the lines of agent persona files to read before an agent gets them.
+//   node screen-personas.mjs <file.md> [more files]     exit 1 when a line is held, 0 when none is
 import fs from 'node:fs';
 
 const YES = '(approval|permission|confirmation(?! bias)|consent|sign-?off)';
